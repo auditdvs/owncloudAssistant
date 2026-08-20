@@ -1,6 +1,7 @@
 import streamlit as st
 import urllib.parse
 import requests
+import time
 
 st.set_page_config(page_title="OwnCloud Assistant", page_icon="☁️", layout="centered")
 
@@ -25,7 +26,7 @@ WEBDAV_BASE = "/remote.php/webdav"
 
 with st.form("upload_form"):
     st.subheader("1. Kredensial Login")
-    username = st.text_input("Username", placeholder="Contoh: 001234-2018")
+    username = st.text_input("Username", placeholder="Contoh: 004917-2018")
     password = st.text_input("Password", type="password", placeholder="Masukkan password OwnCloud")
     
     st.subheader("2. Folder Tujuan")
@@ -94,6 +95,10 @@ if submitted:
                 
                 # Update progress
                 progress_bar.progress((i + 1) / len(uploaded_files))
+                
+                # Jeda (downtime) 1 detik sebelum upload file berikutnya agar server tidak kewalahan
+                if i < len(uploaded_files) - 1:
+                    time.sleep(1)
             
             status_text.text("Selesai!")
             
