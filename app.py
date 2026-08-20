@@ -25,7 +25,7 @@ WEBDAV_BASE = "/remote.php/webdav"
 
 with st.form("upload_form"):
     st.subheader("1. Kredensial Login")
-    username = st.text_input("Username", placeholder="Contoh: 004917-2018")
+    username = st.text_input("Username", placeholder="Contoh: 001234-2018")
     password = st.text_input("Password", type="password", placeholder="Masukkan password OwnCloud")
     
     st.subheader("2. Folder Tujuan")
